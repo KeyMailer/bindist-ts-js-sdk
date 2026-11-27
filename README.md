@@ -12,11 +12,14 @@ No dependencies, it runs wherever `fetch` and `Blob` exist (node 20+, bun, deno,
 ## Installing
 
 ```bash
-npm install github:KeyMailer/bindist-ts-js-sdk#v0.1.0
+npm install github:KeyMailer/bindist-ts-js-sdk
 ```
 
-The same goes for bun, pnpm and yarn. Every release is a tag of this repository, which holds the
-built package. npm also takes a range: `github:KeyMailer/bindist-ts-js-sdk#semver:^0.1.0`.
+The same goes for bun, pnpm and yarn. This repository holds the built package and its `main` always
+matches the api as it is deployed, your lockfile keeps the commit you installed until you update.
+
+For a fixed version, every version is also a tag: `github:KeyMailer/bindist-ts-js-sdk#v0.1.0`. npm
+takes a range too: `github:KeyMailer/bindist-ts-js-sdk#semver:^0.1.0`.
 
 ## Using
 
@@ -37,7 +40,7 @@ const { url, expires_at } = await bindist.downloadRequest({ key, as: "private" }
 const public_url = await bindist.publicUrlWait(key);
 ```
 
-* A build starts `"private"` (only its uploader can ask for it, through links that expire) or
+* A build starts `"private"` (only reachable through links that expire, asked for with an api key) or
   `"public"` (a permanent url). `intent` says which at upload, `as` says what is wanted at download:
   `as: "public"` on a private build makes it public for good.
 * `downloadRequest` always answers `{ url, expires_at, state }` with a url that works now.
@@ -72,5 +75,4 @@ await bindist.uploadComplete({ key: upload.key, parts });
 The server decides who may upload and how much: the urls only take a file of exactly the announced
 `size`, until `upload.expires_at`.
 
-A browser is only let through for the origins the platform allows: ask for the origin of your front
-end to be added when you get your api key.
+This works from any origin, the urls are the whole permission: hand them only to who may upload.

@@ -1,7 +1,9 @@
 import { BindistError } from "./util.js";
+// the version of the api this sdk speaks, a breaking change of the api is a new one
+const API_VERSION = "v1";
 // POSTs a json body to the api, fails with the api's own message
 export async function apiCall(config, path, body, signal) {
-    const response = await (config.fetch ?? fetch)(`${config.url.replace(/\/+$/, "")}${path}`, {
+    const response = await (config.fetch ?? fetch)(`${config.url.replace(/\/+$/, "")}/${API_VERSION}${path}`, {
         method: "POST",
         headers: { Authorization: `Bearer ${config.key}`, "Content-Type": "application/json" },
         body: JSON.stringify(body),
